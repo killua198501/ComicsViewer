@@ -1,12 +1,12 @@
 # ComicsViewer · PICO MR 阅读空间
 
-ComicsViewer（早期代号 InkFolio；Android 工程目录延续旧名，应用包名已改为 `com.inkfolio.comicsviewer` 以便上架）是为 PICO Space OS / PICO Spatial SDK 构建的 MR 漫画与小说阅读器。书架、阅读页和设置都放在同一个可留驻的 MR 窗口里。
+ComicsViewer（早期代号 InkFolio；Android 工程目录延续旧名，应用包名已改为 `com.killuazoldik.comicsviewer` 以便上架）是为 PICO Space OS / PICO Spatial SDK 构建的 MR 漫画与小说阅读器。书架、阅读页和设置都放在同一个可留驻的 MR 窗口里。
 
 ## 交付物
 
 - 可安装测试包：[dist/ComicsViewer-1.0-test-signed.apk](dist/ComicsViewer-1.0-test-signed.apk)（Release 变体，使用本机 Android debug keystore 签名，仅用于测试 / 侧载，不是商店发布签名）。
 - SHA-256：`41CEA8EAA8F821C23F5D034152DCDA7BA6FB0AC91127BDA5E3B58252062A5D6F`（68,124,726 字节，漫画/小说路径自动扫描 / 原文件名 / 缩略图 / 上架包名版）。
-- 完整 Android 工程：`InkFolio/`（应用标签及界面品牌为 **ComicsViewer**；namespace / applicationId 已改为 `com.inkfolio.comicsviewer`，旧测试包 `com.inkfolio.reader` 可并存且不迁移旧数据，compileSdk/targetSdk 35，minSdk 35，versionName 1.0）。
+- 完整 Android 工程：`InkFolio/`（应用标签及界面品牌为 **ComicsViewer**；namespace / applicationId 已改为 `com.killuazoldik.comicsviewer`，旧测试包 `com.inkfolio.reader` 与上次提交用的 `com.inkfolio.comicsviewer` 可并存且不迁移旧数据，compileSdk/targetSdk 35，minSdk 35，versionName 1.0.1）。
 
 ## 已实现功能
 
@@ -25,9 +25,10 @@ ComicsViewer（早期代号 InkFolio；Android 工程目录延续旧名，应用
 
 ## 已验证（Windows 11 + PICO Space OS 模拟器 `swan_x86_64`）
 
-- **漫画/小说路径自动扫描、缩略图与重命名后权限修复（2026-12-30 真机）**：签名包 SHA-256 `41CEA8EAA8F821C23F5D034152DCDA7BA6FB0AC91127BDA5E3B58252062A5D6F`（68,124,726 字节，离线构建日志 `docs/build-paths-root.log`），安装到 `PB3210MGL8210089B` 的 `com.inkfolio.comicsviewer` 并启动成功。重命名后新包没有旧包的“所有文件访问权限”，且旧版选择器在未授权时只返回错误、不发起授权，因此表现为无法读取文件夹内容；现已改为选路径时检查权限、未授权先引导授权并在返回后自动重开选择器。设置页同时提供“漫画路径”和“小说路径”，真机分别设为 `/storage/emulated/0/ComicTest` 与 `/storage/emulated/0/NovelTest` 后自动扫描成功：书架侧栏显示 `4 本小说 · 3 本漫画`，语义树列出 `星海传说.txt`、`短篇漫画.pdf`、`深层测试.txt`（嵌套子目录）、`第一话.png`、文件夹漫画 `嵌套`（含 2 张图片）及 2 本默认示范书，书名/文件夹名与扩展名原样保留；加入第三张图后点“重新扫描”自动把该文件夹合并为文件夹漫画 `嵌套`。截图 `docs/screenshots/paths-roots-library.png` 显示新包前景窗口右上角只有搜索与刷新、没有“导入书册”，PDF / PNG / 文件夹漫画均显示首图缩略图，纯文字书显示带书名封面；`docs/screenshots/paths-roots-novel.png` 为小说路径扫描后的书架。打开 `星海传说.txt` 进入阅读页（`书页 1–2 / 2`），`logcat` 无 FATAL / AndroidRuntime 异常。说明：该截图背景中仍能看到旧版残留窗口的“导入书册”按钮，新包前景窗口已无该按钮；头显截图需先用 `pico-cli app-function view recenter` 重置视角。
-- **ComicsViewer 改名验证**：最终 Release 测试签名 APK 的 `application-label` 为 `ComicsViewer`；书架顶栏和设置“关于”使用新品牌，书脊布局正常。最终包已安装并实际冷启动进入《银河慢车》《墨海拾光》默认书架（`comicsviewer-library-brand.png`）。应用名改在 `strings.xml`、书架、设置、存储权限提示、示范作者、相册导出文件名与目录；历史记录：当时内部类名 / 包名未改以兼容旧数据，当前上架版已整体改名为 `com.inkfolio.comicsviewer`。
-- **上架包名改名验证**：`aapt dump badging` 确认 APK 的 package 为 `com.inkfolio.comicsviewer`、versionName `1.0`、应用标签 `ComicsViewer`；`apksigner verify` 通过（APK Signature Scheme v3），包大小 68,157,494 字节。真机 PB3210MGL8210089B 安装并启动成功，`dumpsys activity` 显示 `com.inkfolio.comicsviewer/.platform.LaunchActivity` 前台运行，语义查询已渲染默认书架《银河慢车》《墨海拾光》（视觉截图受头显取景限制未纳入）。离线构建日志见 `docs/build-rename-store.log`。
+- **漫画/小说路径自动扫描、缩略图与重命名后权限修复（2026-12-30 真机）**：签名包 SHA-256 `41CEA8EAA8F821C23F5D034152DCDA7BA6FB0AC91127BDA5E3B58252062A5D6F`（68,124,726 字节，离线构建日志 `docs/build-paths-root.log`），安装到 `PB3210MGL8210089B` 的 `com.inkfolio.comicsviewer`（当时包名，后被商店校验占用而再次改名）并启动成功。重命名后新包没有旧包的“所有文件访问权限”，且旧版选择器在未授权时只返回错误、不发起授权，因此表现为无法读取文件夹内容；现已改为选路径时检查权限、未授权先引导授权并在返回后自动重开选择器。设置页同时提供“漫画路径”和“小说路径”，真机分别设为 `/storage/emulated/0/ComicTest` 与 `/storage/emulated/0/NovelTest` 后自动扫描成功：书架侧栏显示 `4 本小说 · 3 本漫画`，语义树列出 `星海传说.txt`、`短篇漫画.pdf`、`深层测试.txt`（嵌套子目录）、`第一话.png`、文件夹漫画 `嵌套`（含 2 张图片）及 2 本默认示范书，书名/文件夹名与扩展名原样保留；加入第三张图后点“重新扫描”自动把该文件夹合并为文件夹漫画 `嵌套`。截图 `docs/screenshots/paths-roots-library.png` 显示新包前景窗口右上角只有搜索与刷新、没有“导入书册”，PDF / PNG / 文件夹漫画均显示首图缩略图，纯文字书显示带书名封面；`docs/screenshots/paths-roots-novel.png` 为小说路径扫描后的书架。打开 `星海传说.txt` 进入阅读页（`书页 1–2 / 2`），`logcat` 无 FATAL / AndroidRuntime 异常。说明：该截图背景中仍能看到旧版残留窗口的“导入书册”按钮，新包前景窗口已无该按钮；头显截图需先用 `pico-cli app-function view recenter` 重置视角。
+- **上架包名第二次修改（2026-12-30，VibeLab 打包校验）**：VibeLab 自动化审核打包任务 54673 提示 `作品包名已被占用,请修改源码后重新提交`，确认 `com.inkfolio.comicsviewer` 已被商店占用。现将 namespace / applicationId 与全部源码包、目录、测试、README 改为 `com.killuazoldik.comicsviewer`，versionCode 2、versionName 1.0.1。`aapt dump badging` 确认 package 为 `com.killuazoldik.comicsviewer`、versionCode `2`、versionName `1.0.1`、application-label `ComicsViewer`；`apksigner verify` 通过（APK Signature Scheme v3），成品 68,124,726 字节，SHA-256 `88FBF01C86186A080B76CB46C61D2B7A0687EE8459A4FD453BB9366BE219C5A0`。已在模拟器 `emulator-5554` 安装启动并完成语义验证：默认书架显示 `1 本小说 · 1 本漫画`，打开《银河慢车》进入阅读页 `书页 1–2 / 13`，crash buffer 无异常记录。离线构建日志见 `docs/build-package-rename-v2.log`。
+- **ComicsViewer 改名验证**：最终 Release 测试签名 APK 的 `application-label` 为 `ComicsViewer`；书架顶栏和设置“关于”使用新品牌，书脊布局正常。最终包已安装并实际冷启动进入《银河慢车》《墨海拾光》默认书架（`comicsviewer-library-brand.png`）。应用名改在 `strings.xml`、书架、设置、存储权限提示、示范作者、相册导出文件名与目录；历史记录：当时内部类名 / 包名未改以兼容旧数据，当前上架版已整体改名为 `com.killuazoldik.comicsviewer`。
+- **上架包名改名验证**：`aapt dump badging` 确认当时 APK 的 package 为 `com.inkfolio.comicsviewer`、versionName `1.0`、应用标签 `ComicsViewer`；`apksigner verify` 通过（APK Signature Scheme v3），包大小 68,157,494 字节。真机 PB3210MGL8210089B 安装并启动成功，`dumpsys activity` 显示 `com.inkfolio.comicsviewer/.platform.LaunchActivity` 前台运行，语义查询已渲染默认书架《银河慢车》《墨海拾光》（视觉截图受头显取景限制未纳入）。离线构建日志见 `docs/build-rename-store.log`。
 - 此前的 Release 冒烟验证已覆盖打开小说、双页显示和“投射本页”到高斯 Stage（`docs/screenshots/release-reading-projection.png`，为改名前的历史截图）。
 - 内置小说：真实双页排版、书页翻动（1–2 → 3–4）、设置栏打开、纸色从宣纸切到青笺、字体切到霞鹜文楷、即时重排可见。
 - 内置漫画：封面/内页双页展开；从顶栏开启自动翻页后，8 秒间隔由第 1 页自动进到最后一页并显示“下一页见 / 此页留白”。
@@ -73,7 +74,7 @@ gradle.bat -p F:\白饭肥鱼工作区\InkFolio assembleRelease `
   -x lintVitalAnalyzeRelease -x lintVitalReportRelease -x lintVitalRelease --offline
 ```
 
-生成的无签名 Release APK 位于 `app/build/outputs/apk/release/app-release-unsigned.apk`；交付包是用 Android SDK build-tools 的 apksigner 和本机 debug keystore 做的测试签名。正式上架前请替换发布签名并重新签名。Debug 变体额外包含验证工具 Activity，Release 不包含。本轮上架包名改名版的离线构建日志为 `docs/build-rename-store.log`；更早的漫画路径自动扫描版离线构建日志为 `docs/build-comic-root-debug.log`、`docs/build-comic-root-release.log`，版式单测日志为 `docs/unit-comic-root-direct.log`（10 项通过）；更早的无投射版构建日志为 `docs/build-no-projection-release.log`，再早的版式单测与构建日志见 `docs/build-display-fix.log`、`docs/unit-display-fix-direct.log`。
+生成的无签名 Release APK 位于 `app/build/outputs/apk/release/app-release-unsigned.apk`；交付包是用 Android SDK build-tools 的 apksigner 和本机 debug keystore 做的测试签名。正式上架前请替换发布签名并重新签名。Debug 变体额外包含验证工具 Activity，Release 不包含。本次上架包名修改版（`com.killuazoldik.comicsviewer`，1.0.1）离线构建日志见 `docs/build-package-rename-v2.log`；更早的上架包名改名版日志为 `docs/build-rename-store.log`，漫画路径自动扫描版离线构建日志为 `docs/build-comic-root-debug.log`、`docs/build-comic-root-release.log`，版式单测日志为 `docs/unit-comic-root-direct.log`（10 项通过）；更早的无投射版构建日志为 `docs/build-no-projection-release.log`，再早的版式单测与构建日志见 `docs/build-display-fix.log`、`docs/unit-display-fix-direct.log`。
 
 ## 直接读取 PICO 存储（可视化选择，无路径输入框）
 
@@ -101,11 +102,11 @@ gradle.bat -p F:\白饭肥鱼工作区\InkFolio assembleRelease `
 Debug 变体有 `ReaderHarnessActivity`，仅用于离线回归，Release 不包含：
 
 ```powershell
-adb shell am start -n com.inkfolio.comicsviewer/com.inkfolio.comicsviewer.debug.ReaderHarnessActivity --ez seed_samples true
+adb shell am start -n com.killuazoldik.comicsviewer/com.killuazoldik.comicsviewer.debug.ReaderHarnessActivity --ez seed_samples true
 adb logcat -d -s InkFolioHarness:I
 ```
 
-样本位于 `F:\白饭肥鱼工作区\InkFolio\tools\reading-samples\`（文字/PDF/图片/CBZ 源文件），漫画文件夹样本在 `F:\白饭肥鱼工作区\InkFolio\tools\folder-sample\`；生成脚本在 `F:\白饭肥鱼工作区\InkFolio\tools\`。Harness 可把样本导入 UI 状态用于截图；测试用 `MANAGE_EXTERNAL_STORAGE` 通过 `adb shell appops set com.inkfolio.comicsviewer MANAGE_EXTERNAL_STORAGE allow` 授权。普通安装无需运行 Harness。
+样本位于 `F:\白饭肥鱼工作区\InkFolio\tools\reading-samples\`（文字/PDF/图片/CBZ 源文件），漫画文件夹样本在 `F:\白饭肥鱼工作区\InkFolio\tools\folder-sample\`；生成脚本在 `F:\白饭肥鱼工作区\InkFolio\tools\`。Harness 可把样本导入 UI 状态用于截图；测试用 `MANAGE_EXTERNAL_STORAGE` 通过 `adb shell appops set com.killuazoldik.comicsviewer MANAGE_EXTERNAL_STORAGE allow` 授权。普通安装无需运行 Harness。
 
 ## 真机移植测试包备份
 
@@ -113,8 +114,8 @@ adb logcat -d -s InkFolioHarness:I
 
 ## 目录
 
-- `app/src/main/java/com/inkfolio/comicsviewer/data/`：书架状态、解析器、分页、漫画会话与设置。
-- `app/src/main/java/com/inkfolio/comicsviewer/ui/`：Spatial 主界面、书架、小说双页、阅读设置、漫画画布。
+- `app/src/main/java/com/killuazoldik/comicsviewer/data/`：书架状态、解析器、分页、漫画会话与设置。
+- `app/src/main/java/com/killuazoldik/comicsviewer/ui/`：Spatial 主界面、书架、小说双页、阅读设置、漫画画布。
 - `app/src/main/assets/`：内嵌字体与示范画集。
 - `docs/`：设计、构建日志、最终回归日志、模拟器实拍与样本。
 - `tools/`：示范素材与测试样本生成脚本。

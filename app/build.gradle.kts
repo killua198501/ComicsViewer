@@ -5,15 +5,15 @@
 }
 
 android {
-    namespace = "com.inkfolio.comicsviewer"
+    namespace = "com.killuazoldik.comicsviewer"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.inkfolio.comicsviewer"
+        applicationId = "com.killuazoldik.comicsviewer"
         minSdk = 35
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters.add("arm64-v8a") }
