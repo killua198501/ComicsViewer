@@ -1,0 +1,54 @@
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+.DS_Store
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+output.json
+
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# Android Profiling
+*.hprof
+
+# Local harness / research / environment files
+.dsh/
+.kotlin/
+.research/
+.tmp-platform-inspect/
+.pico-env.json
+AGENTS.md
+PICO-SPATIAL-AGENTIC-TOOLS.AGENTS.md
+
+# Large local delivery / record folders (keep only the two current showcase screenshots)
+dist/
+docs/*
+!docs/screenshots/
+docs/screenshots/*
+!docs/screenshots/paths-roots-library.png
+!docs/screenshots/paths-roots-novel.png
+
+# Private / personal test samples
+tools/user-test/
