@@ -4,9 +4,9 @@ ComicsViewer（早期代号 InkFolio；Android 工程目录延续旧名，应用
 
 ## 交付物
 
-- 可安装测试包：[dist/ComicsViewer-1.0-test-signed.apk](dist/ComicsViewer-1.0-test-signed.apk)（Release 变体，使用本机 Android debug keystore 签名，仅用于测试 / 侧载，不是商店发布签名）。
-- SHA-256：`41CEA8EAA8F821C23F5D034152DCDA7BA6FB0AC91127BDA5E3B58252062A5D6F`（68,124,726 字节，漫画/小说路径自动扫描 / 原文件名 / 缩略图 / 上架包名版）。
-- 完整 Android 工程：`InkFolio/`（应用标签及界面品牌为 **ComicsViewer**；namespace / applicationId 已改为 `com.killuazoldik.comicsviewer`，旧测试包 `com.inkfolio.reader` 与上次提交用的 `com.inkfolio.comicsviewer` 可并存且不迁移旧数据，compileSdk/targetSdk 35，minSdk 35，versionName 1.0.1）。
+- 可安装测试包：[dist/ComicsViewer-1.0.2-test-signed.apk](dist/ComicsViewer-1.0.2-test-signed.apk)（Release 变体，使用本机 Android debug keystore 签名，仅用于测试 / 侧载，不是商店发布签名）。
+- SHA-256：`680729E98C39EDCA221F8B25A4AD4E314BB32D8974390BABA59AAF21576663AC`（67,157,790 字节，1.0.2 自定义启动器图标修复版）。
+- 完整 Android 工程：`InkFolio/`（应用标签及界面品牌为 **ComicsViewer**；namespace / applicationId 为 `com.killuazoldik.comicsviewer`，旧测试包 `com.inkfolio.reader` 与 `com.inkfolio.comicsviewer` 可并存且不迁移旧数据，compileSdk/targetSdk 35，minSdk 35，versionCode 3、versionName 1.0.2）。
 
 ## 已实现功能
 
@@ -25,6 +25,7 @@ ComicsViewer（早期代号 InkFolio；Android 工程目录延续旧名，应用
 
 ## 已验证（Windows 11 + PICO Space OS 模拟器 `swan_x86_64`）
 
+- **上架启动器图标修复（2026-12-31，VibeLab 审核拒绝）**：VibeLab 审核提示“应用安装后使用默认图标”。原因是模板自带的 `mipmap/ic_spatial_launcher.png`、`drawable/ic_launcher_foreground.png` 以及 `icon_3d_layer_*` / `icon_3d_sdf_*` 仍然全是 PICO 默认图标。已使用自定义琥珀书本图标（`dist/vibelab/icon-1024.png`）运行 `pico-cli project icon create --dir ... --target-module :app --type split --image ...` 重新生成 Spatial 图标层与 SDF，并移除默认 adaptive icon 模板残留。`aapt dump badging` 确认 package 为 `com.killuazoldik.comicsviewer`、versionCode `3`、versionName `1.0.2`、application-label `ComicsViewer`；从 APK 提取启动器图标 `res/n0.png` 确认是琥珀色书本图标；`apksigner verify` 通过（APK Signature Scheme v3）。模拟器安装启动正常，书架显示 `1 本小说 · 1 本漫画`；成品 67,157,790 字节，SHA-256 `680729E98C39EDCA221F8B25A4AD4E314BB32D8974390BABA59AAF21576663AC`，离线构建日志 `docs/build-icon-fix.log`。
 - **漫画/小说路径自动扫描、缩略图与重命名后权限修复（2026-12-30 真机）**：签名包 SHA-256 `41CEA8EAA8F821C23F5D034152DCDA7BA6FB0AC91127BDA5E3B58252062A5D6F`（68,124,726 字节，离线构建日志 `docs/build-paths-root.log`），安装到 `PB3210MGL8210089B` 的 `com.inkfolio.comicsviewer`（当时包名，后被商店校验占用而再次改名）并启动成功。重命名后新包没有旧包的“所有文件访问权限”，且旧版选择器在未授权时只返回错误、不发起授权，因此表现为无法读取文件夹内容；现已改为选路径时检查权限、未授权先引导授权并在返回后自动重开选择器。设置页同时提供“漫画路径”和“小说路径”，真机分别设为 `/storage/emulated/0/ComicTest` 与 `/storage/emulated/0/NovelTest` 后自动扫描成功：书架侧栏显示 `4 本小说 · 3 本漫画`，语义树列出 `星海传说.txt`、`短篇漫画.pdf`、`深层测试.txt`（嵌套子目录）、`第一话.png`、文件夹漫画 `嵌套`（含 2 张图片）及 2 本默认示范书，书名/文件夹名与扩展名原样保留；加入第三张图后点“重新扫描”自动把该文件夹合并为文件夹漫画 `嵌套`。截图 `docs/screenshots/paths-roots-library.png` 显示新包前景窗口右上角只有搜索与刷新、没有“导入书册”，PDF / PNG / 文件夹漫画均显示首图缩略图，纯文字书显示带书名封面；`docs/screenshots/paths-roots-novel.png` 为小说路径扫描后的书架。打开 `星海传说.txt` 进入阅读页（`书页 1–2 / 2`），`logcat` 无 FATAL / AndroidRuntime 异常。说明：该截图背景中仍能看到旧版残留窗口的“导入书册”按钮，新包前景窗口已无该按钮；头显截图需先用 `pico-cli app-function view recenter` 重置视角。
 - **上架包名第二次修改（2026-12-30，VibeLab 打包校验）**：VibeLab 自动化审核打包任务 54673 提示 `作品包名已被占用,请修改源码后重新提交`，确认 `com.inkfolio.comicsviewer` 已被商店占用。现将 namespace / applicationId 与全部源码包、目录、测试、README 改为 `com.killuazoldik.comicsviewer`，versionCode 2、versionName 1.0.1。`aapt dump badging` 确认 package 为 `com.killuazoldik.comicsviewer`、versionCode `2`、versionName `1.0.1`、application-label `ComicsViewer`；`apksigner verify` 通过（APK Signature Scheme v3），成品 68,124,726 字节，SHA-256 `88FBF01C86186A080B76CB46C61D2B7A0687EE8459A4FD453BB9366BE219C5A0`。已在模拟器 `emulator-5554` 安装启动并完成语义验证：默认书架显示 `1 本小说 · 1 本漫画`，打开《银河慢车》进入阅读页 `书页 1–2 / 13`，crash buffer 无异常记录。离线构建日志见 `docs/build-package-rename-v2.log`。
 - **ComicsViewer 改名验证**：最终 Release 测试签名 APK 的 `application-label` 为 `ComicsViewer`；书架顶栏和设置“关于”使用新品牌，书脊布局正常。最终包已安装并实际冷启动进入《银河慢车》《墨海拾光》默认书架（`comicsviewer-library-brand.png`）。应用名改在 `strings.xml`、书架、设置、存储权限提示、示范作者、相册导出文件名与目录；历史记录：当时内部类名 / 包名未改以兼容旧数据，当前上架版已整体改名为 `com.killuazoldik.comicsviewer`。
